@@ -13,6 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Files sahi folder mein rakho
+        run: |
+          New-Item -ItemType Directory -Force app, build
+          Move-Item index.html app/
+          Move-Item icon.ico, icon.png build/
       - run: npm install
       - run: npm run dist
       - uses: actions/upload-artifact@v4
